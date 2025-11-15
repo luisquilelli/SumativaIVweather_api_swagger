@@ -1,0 +1,99 @@
+# 🌤️ Weather API – Trabajo Práctico: Documentación con Swagger
+
+**Autor:** Luis Alfredo Quilelli Oberto  
+**Fecha:** Noviembre 2025  
+
+---
+
+## 🧠 Descripción
+
+Este proyecto corresponde al **Trabajo Práctico** del módulo de Desarrollo Web con Django REST Framework.  
+Su propósito es **documentar automáticamente una API RESTful utilizando Swagger (drf-yasg)**,  
+permitiendo probar los endpoints de manera interactiva desde el navegador.
+
+La API permite realizar operaciones CRUD (Crear, Leer, Actualizar y Eliminar)  
+sobre un modelo de temperaturas por ciudad, totalmente documentado con `drf-yasg`.
+
+---
+
+## ⚙️ Tecnologías y herramientas utilizadas
+
+- 🐍 **Python 3.x**  
+- 🌐 **Django 5.x**  
+- ⚙️ **Django REST Framework (DRF)**  
+- 📘 **drf-yasg (Swagger UI y ReDoc)**  
+- 💻 **Visual Studio Code**  
+- ☁️ **GitHub**
+
+---
+
+## 🧩 Estructura general del proyecto
+
+weather_api_swagger/
+│
+├── manage.py
+├── weather_api_swagger/
+│ ├── settings.py
+│ ├── urls.py
+│ ├── wsgi.py
+│ └── asgi.py
+│
+├── temperatures/
+│ ├── models.py
+│ ├── serializers.py
+│ ├── views.py
+│ ├── urls.py
+│ └── tests.py
+│
+├── docs/
+│ ├── swagger_overview.png
+│ └── swagger_endpoint_detail.png
+│
+└── README.md
+
+---
+
+## 🌍 Endpoints principales
+
+| Método | Endpoint | Descripción |
+|---------|-----------|-------------|
+| `GET` | `/api/temperatures/` | Lista todas las temperaturas registradas |
+| `POST` | `/api/temperatures/` | Crea un nuevo registro de temperatura |
+| `GET` | `/api/temperatures/{id}/` | Muestra los detalles de una temperatura específica |
+| `PUT` | `/api/temperatures/{id}/` | Actualiza un registro existente |
+| `DELETE` | `/api/temperatures/{id}/` | Elimina un registro de temperatura |
+
+---
+
+## 🧭 Documentación interactiva
+
+Swagger UI y ReDoc están configurados para navegar, probar y visualizar toda la API.
+
+- **Swagger UI:** [http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/)  
+- **ReDoc:** [http://127.0.0.1:8000/redoc/](http://127.0.0.1:8000/redoc/)
+
+Desde estas interfaces se pueden ejecutar peticiones GET, POST, PUT y DELETE  
+sin necesidad de herramientas externas como Postman.
+
+---
+
+## 🧠 Descripción técnica de Swagger
+
+Swagger (`drf-yasg`) permite generar documentación automática con ejemplos,  
+descripciones y estructuras de datos, extraídas directamente de las clases y serializadores del proyecto.  
+
+Cada endpoint está decorado con `@swagger_auto_schema`,  
+indicando su descripción, parámetros y respuestas esperadas.
+
+---
+
+## 🧪 Ejemplo de definición en código
+
+```python
+@swagger_auto_schema(
+    operation_description="Crea un nuevo registro de temperatura.",
+    request_body=CityTemperatureSerializer,
+    responses={201: CityTemperatureSerializer}
+)
+def create(self, request, *args, **kwargs):
+    return super().create(request, *args, **kwargs)
